@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuest - Learning and Quiz Website</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    >
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-blue: #3157c8;
+            --primary-blue-dark: #2444a5;
+            --light-bg: #f4f7fc;
+            --dark-slate: #26334a;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-slate);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .hero-header {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 28px 0;
+        }
+
+        .hero-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .hero-header p {
+            margin: 4px 0 0;
+            opacity: 0.92;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .nav-pill-btn {
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background-color: #ffffff;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill-btn:hover {
+            background-color: #e5ebff;
+            color: var(--primary-blue);
+        }
+
+        .nav-pill-btn.active {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        .nav-pill-btn.active:hover {
+            background-color: var(--primary-blue-dark);
+            color: #ffffff;
+        }
+
+        /* Main Layout */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-heading {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* Cards & Panels */
+        .edu-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e5ef;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(38, 51, 74, 0.04);
+        }
+
+        .subject-card {
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .subject-card h4 {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .note-card {
+            background-color: #f8faff;
+            border: 1px solid #dfe6f5;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .note-card h5 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .note-card p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Buttons */
+        .btn-edu {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-edu:hover {
+            background-color: var(--primary-blue-dark);
+            border-color: var(--primary-blue-dark);
+            color: #ffffff;
+        }
+
+        .btn-edu-soft {
+            background-color: #e8edfa;
+            border-color: #e8edfa;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .btn-edu-soft:hover {
+            background-color: #d6e0fa;
+            border-color: #d6e0fa;
+            color: var(--primary-blue-dark);
+        }
+
+        /* Quiz Choices */
+        .quiz-fieldset {
+            background-color: #ffffff;
+            border: 1px solid #e0e5ef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-legend {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            margin: 8px 0;
+            background-color: #f7f8fc;
+            border: 1px solid #dce2ee;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .choice-label:hover {
+            background-color: #eaf0ff;
+        }
+
+        .choice-label input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        /* Quiz Results */
+        .result-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e5ef;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .result-card.correct {
+            border-left: 5px solid #24965c;
+            background-color: #f2fff7;
+        }
+
+        .result-card.incorrect {
+            border-left: 5px solid #d64c4c;
+            background-color: #fff5f5;
+        }
+
+        /* Stat Cards */
+        .stat-box {
+            background-color: #f8faff;
+            border: 1px solid #dfe6f5;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-slate);
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 12px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hero-header text-center">
+    <div class="container">
+        <h1>EduQuest</h1>
+        <p>Learn, Practice, and Achieve!</p>
+    </div>
+</header>
+
+<!-- STICKY BOOTSTRAP NAVBAR -->
+<nav class="navbar navbar-custom sticky-top shadow-sm">
+    <div class="container justify-content-center gap-2 py-1">
+        <button type="button" class="btn nav-pill-btn active" data-page="home">Home</button>
+        <button type="button" class="btn nav-pill-btn" data-page="subjects">Subjects</button>
+        <button type="button" class="btn nav-pill-btn" data-page="quiz">Quiz</button>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+    <!-- Dynamic Feedback Alert Area (jQuery controlled) -->
+    <div id="alert-container"></div>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="page-section active">
+        <div class="card edu-card p-4 mb-4">
+            <h2 class="section-heading">Welcome to EduQuest!</h2>
+            <p class="mb-3">
+                EduQuest helps students organize their lesson notes and review key concepts
+                through automatically generated identification quizzes.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-edu" onclick="showPage('subjects')">
+                    Manage My Subjects
+                </button>
+                <button type="button" class="btn btn-edu-soft" onclick="showPage('quiz')">
+                    Take a Quiz
+                </button>
+            </div>
+        </div>
+
+        <div class="card edu-card p-4 mb-4">
+            <h3 class="section-heading h4 mb-3">My Learning Progress</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number" id="home-subjects">0</div>
+                        <div class="text-muted fw-semibold">Subjects Created</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number" id="home-notes">0</div>
+                        <div class="text-muted fw-semibold">Saved Notes</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box">
+                        <div class="stat-number" id="home-quizzes">0</div>
+                        <div class="text-muted fw-semibold">Quizzes Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card edu-card p-4">
+            <h3 class="h5 fw-bold mb-3">How to Use EduQuest</h3>
+            <ol class="mb-0">
+                <li class="mb-2">Create a subject, such as <strong>Database</strong> or <strong>Programming</strong>.</li>
+                <li class="mb-2">Open the subject and add each main term along with its definition.</li>
+                <li class="mb-2">Go to the <strong>Quiz</strong> tab to generate randomized questions.</li>
+                <li>Submit your answers to review your score and explanations.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- SUBJECTS SECTION -->
+    <section id="subjects" class="page-section">
+        <div class="mb-3">
+            <h2 class="section-heading">My Subjects</h2>
+            <p class="text-muted mb-0">Create a subject where you can organize and review your notes.</p>
+        </div>
+
+        <!-- Subject Overview View -->
+        <div id="subjects-overview">
+            <div class="card edu-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h5 fw-bold mb-0">Add a New Subject</h3>
+                    <button type="button" id="toggle-subject-form-btn" class="btn btn-sm btn-edu-soft">
+                        Hide Form
+                    </button>
+                </div>
+
+                <form id="subject-form" class="mt-3">
+                    <div class="mb-3">
+                        <label for="subject-name" class="form-label fw-bold">Subject Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="subject-name"
+                            placeholder="e.g. Data Structures and Algorithms"
+                            required
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subject-description" class="form-label fw-bold">Description (optional)</label>
+                        <textarea
+                            class="form-control"
+                            id="subject-description"
+                            rows="3"
+                            placeholder="What is this subject about?"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-edu">Create Subject</button>
+                </form>
+            </div>
+
+            <!-- jQuery Live Search for Subjects -->
+            <div class="mb-3" id="subject-search-wrapper">
+                <input
+                    type="search"
+                    class="form-control"
+                    id="subject-search"
+                    placeholder="Search subjects by name or description..."
+                >
+            </div>
+
+            <div id="subject-list"></div>
+        </div>
+
+        <!-- Subject Workspace (Notes View) -->
+        <div id="subject-workspace" style="display: none;">
+            <div class="card edu-card p-4 mb-4">
+                <div class="mb-3">
+                    <button type="button" class="btn btn-edu-soft" onclick="closeSubject()">
+                        &larr; Back to Subjects
+                    </button>
+                </div>
+
+                <h2 class="section-heading h3" id="selected-subject-title"></h2>
+                <p class="text-muted" id="selected-subject-description"></p>
+
+                <hr>
+
+                <h3 class="h5 fw-bold">Add a Note</h3>
+                <p class="text-muted small">
+                    Enter a main object or term and its definition. These automatically become quiz items.
+                </p>
+
+                <form id="note-form">
+                    <div class="mb-3">
+                        <label for="note-term" class="form-label fw-bold">Main Object / Term</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="note-term"
+                            placeholder="e.g. Stack"
+                            required
+                            maxlength="200"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="note-definition" class="form-label fw-bold">Definition</label>
+                        <textarea
+                            class="form-control"
+                            id="note-definition"
+                            rows="3"
+                            placeholder="A linear data structure that follows LIFO..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-edu">Save Note</button>
+                </form>
+            </div>
+
+            <div class="card edu-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h3 class="h5 fw-bold mb-0">My Notes</h3>
+                    <span class="badge text-bg-primary" id="workspace-note-count">0 notes</span>
+                </div>
+
+                <!-- jQuery Live Search for Notes -->
+                <div class="mb-3">
+                    <input
+                        type="search"
+                        class="form-control"
+                        id="note-search"
+                        placeholder="Filter notes by term or definition..."
+                    >
+                </div>
+
+                <div id="note-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz" class="page-section">
+        <div class="mb-3">
+            <h2 class="section-heading">Identification Quiz</h2>
+            <p class="text-muted mb-0">
+                Read each definition and choose the correct main object or term from the available choices.
+            </p>
+        </div>
+
+        <div class="card edu-card p-4 mb-4">
+            <div class="mb-3">
+                <label for="quiz-subject" class="form-label fw-bold">Choose a Subject</label>
+                <select id="quiz-subject" class="form-select">
+                    <option value="all">All Subjects</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn btn-edu" onclick="startQuiz()">Generate Quiz</button>
+        </div>
+
+        <div id="quiz-area"></div>
+        <div id="quiz-results"></div>
+    </section>
+</main>
+
+<!-- BOOTSTRAP MODAL FOR EDITING NOTES -->
+<div class="modal fade" id="editNoteModal" tabindex="-1" aria-labelledby="editNoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="edit-note-form">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="editNoteModalLabel">Edit Note</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-subject-id">
+                    <input type="hidden" id="edit-note-id">
+
+                    <div class="mb-3">
+                        <label for="edit-note-term" class="form-label fw-bold">Main Object / Term</label>
+                        <input type="text" class="form-control" id="edit-note-term" required maxlength="200">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit-note-definition" class="form-label fw-bold">Definition</label>
+                        <textarea class="form-control" id="edit-note-definition" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-edu">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="fw-bold">EduQuest: An Interactive Learning and Quiz Website</p>
+        <p>Created by Bisawaya</p>
+        <p>&copy; 2026 EduQuest. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- jQuery 3.7 -->
+<script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"
+></script>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+></script>
+
+<script>
+const STORAGE_KEY = "eduquest_data_v1";
+const STATS_KEY = "eduquest_quizzes_completed_v1";
+
+let subjects = [];
+let selectedSubjectId = null;
+let currentQuestions = [];
+let quizSubmitted = false;
+let quizzesCompleted = 0;
+let editModalInstance = null;
+
+function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+// jQuery Dynamic Alert Helper
+function showAlert(message, type = "success") {
+    const $alert = $(`
+        <div class="alert alert-${type} alert-dismissible fade show shadow-sm" role="alert">
+            ${escapeHTML(message)}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `);
+
+    $("#alert-container").empty().append($alert);
+
+    setTimeout(() => {
+        $alert.fadeOut(300, function () {
+            $(this).remove();
+        });
+    }, 3200);
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
+        localStorage.setItem(STATS_KEY, String(quizzesCompleted));
+    } catch (error) {
+        showAlert("Unable to save data in this browser.", "danger");
+    }
+}
+
+function loadData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved)) {
+            subjects = saved
+                .filter(subject =>
+                    subject &&
+                    typeof subject.id === "string" &&
+                    typeof subject.name === "string" &&
+                    Array.isArray(subject.notes)
+                )
+                .map(subject => ({
+                    id: subject.id,
+                    name: subject.name,
+                    description: String(subject.description || ""),
+                    notes: subject.notes
+                        .filter(note =>
+                            note &&
+                            typeof note.id === "string" &&
+                            typeof note.term === "string" &&
+                            typeof note.definition === "string"
+                        )
+                        .map(note => ({
+                            id: note.id,
+                            term: note.term,
+                            definition: note.definition
+                        }))
+                }));
+        }
+
+        const savedCount = parseInt(localStorage.getItem(STATS_KEY), 10);
+        quizzesCompleted = Number.isNaN(savedCount) ? 0 : savedCount;
+    } catch (error) {
+        subjects = [];
+        quizzesCompleted = 0;
+    }
+}
+
+// Page Navigation with jQuery Transition
+function showPage(pageId) {
+    $(".page-section").removeClass("active").hide();
+    $(`#${pageId}`).addClass("active").fadeIn(180);
+
+    $("nav .nav-pill-btn").removeClass("active");
+    $(`nav .nav-pill-btn[data-page="${pageId}"]`).addClass("active");
+
+    if (pageId === "subjects") {
+        renderSubjects();
+    } else if (pageId === "quiz") {
+        renderQuizSubjects();
+    }
+
+    updateHome();
+}
+
+// CREATE SUBJECT
+$("#subject-form").on("submit", function (event) {
+    event.preventDefault();
+
+    const name = $("#subject-name").val().trim();
+    const description = $("#subject-description").val().trim();
+
+    if (!name) return;
+
+    if (subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+        showAlert("A subject with this name already exists.", "warning");
+        return;
+    }
+
+    subjects.push({
+        id: makeId(),
+        name,
+        description,
+        notes: []
+    });
+
+    saveData();
+    this.reset();
+    $("#subject-search").val("");
+
+    renderSubjects();
+    renderQuizSubjects();
+    updateHome();
+    showAlert(`Subject "${name}" created!`);
+});
+
+// DISPLAY SUBJECTS
+function renderSubjects() {
+    const $list = $("#subject-list").empty();
+
+    if (subjects.length === 0) {
+        $("#subject-search-wrapper").hide();
+        $list.html(`
+            <div class="card edu-card p-4 text-center text-muted">
+                <p class="mb-0">No subjects yet. Create your first subject above!</p>
+            </div>
+        `);
+        return;
+    }
+
+    $("#subject-search-wrapper").show();
+
+    subjects.forEach(subject => {
+        const $card = $(`
+            <article class="card edu-card subject-card p-4 mb-3 subject-item">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                        <h4 class="h5 mb-1">${escapeHTML(subject.name)}</h4>
+                        <p class="mb-2">${escapeHTML(subject.description || "No description provided.")}</p>
+                        <span class="badge text-bg-light border text-dark">
+                            ${subject.notes.length} note(s)
+                        </span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-edu" data-action="open">Open Subject</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-action="delete">Delete</button>
+                    </div>
+                </div>
+            </article>
+        `);
+
+        $card.find('[data-action="open"]').on("click", () => openSubject(subject.id));
+        $card.find('[data-action="delete"]').on("click", () => deleteSubject(subject.id));
+
+        $list.append($card);
+    });
+}
+
+function openSubject(subjectId) {
+    selectedSubjectId = subjectId;
+    const subject = subjects.find(item => item.id === subjectId);
+    if (!subject) return;
+
+    $("#subjects-overview").hide();
+    $("#subject-workspace").fadeIn(180);
+
+    $("#selected-subject-title").text(subject.name);
+    $("#selected-subject-description").text(subject.description || "No description provided.");
+    $("#note-search").val("");
+
+    renderNotes();
+}
+
+function closeSubject() {
+    selectedSubjectId = null;
+    $("#subject-workspace").hide();
+    $("#subjects-overview").fadeIn(180);
+    renderSubjects();
+}
+
+function deleteSubject(subjectId) {
+    const subject = subjects.find(item => item.id === subjectId);
+    if (!subject) return;
+
+    if (!confirm(`Delete "${subject.name}" and all its notes?`)) return;
+
+    subjects = subjects.filter(item => item.id !== subjectId);
+
+    if (selectedSubjectId === subjectId) {
+        selectedSubjectId = null;
+        $("#subject-workspace").hide();
+        $("#subjects-overview").show();
+    }
+
+    saveData();
+    renderSubjects();
+    renderQuizSubjects();
+    updateHome();
+    showAlert(`Subject "${subject.name}" deleted.`, "secondary");
+}
+
+// ADD NOTES
+$("#note-form").on("submit", function (event) {
+    event.preventDefault();
+
+    const subject = subjects.find(item => item.id === selectedSubjectId);
+    if (!subject) return;
+
+    const term = $("#note-term").val().trim();
+    const definition = $("#note-definition").val().trim();
+
+    if (!term || !definition) return;
+
+    if (subject.notes.some(note => note.term.toLowerCase() === term.toLowerCase())) {
+        showAlert("This term already exists in the subject.", "warning");
+        return;
+    }
+
+    subject.notes.push({
+        id: makeId(),
+        term,
+        definition
+    });
+
+    saveData();
+    this.reset();
+    $("#note-search").val("");
+
+    renderNotes();
+    renderSubjects();
+    renderQuizSubjects();
+    updateHome();
+    showAlert(`Note "${term}" added!`);
+});
+
+function renderNotes() {
+    const subject = subjects.find(item => item.id === selectedSubjectId);
+    if (!subject) return;
+
+    $("#workspace-note-count").text(`${subject.notes.length} note(s)`);
+    const $noteList = $("#note-list").empty();
+
+    if (subject.notes.length === 0) {
+        $noteList.html('<p class="text-muted mb-0">No notes yet. Add your first note above.</p>');
+        return;
+    }
+
+    subject.notes.forEach(note => {
+        const $card = $(`
+            <div class="note-card note-item">
+                <h5>${escapeHTML(note.term)}</h5>
+                <p class="mb-3">${escapeHTML(note.definition)}</p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-edu-soft" data-action="edit">Edit</button>
+                    <button type="button" class="btn btn-sm btn-danger" data-action="delete">Delete</button>
+                </div>
+            </div>
+        `);
+
+        $card.find('[data-action="edit"]').on("click", () => openEditModal(subject.id, note.id));
+        $card.find('[data-action="delete"]').on("click", () => deleteNote(subject.id, note.id));
+
+        $noteList.append($card);
+    });
+}
+
+// Open Bootstrap Modal to Edit Note
+function openEditModal(subjectId, noteId) {
+    const subject = subjects.find(item => item.id === subjectId);
+    const note = subject?.notes.find(item => item.id === noteId);
+    if (!note) return;
+
+    $("#edit-subject-id").val(subjectId);
+    $("#edit-note-id").val(noteId);
+    $("#edit-note-term").val(note.term);
+    $("#edit-note-definition").val(note.definition);
+
+    editModalInstance.show();
+}
+
+$("#edit-note-form").on("submit", function (event) {
+    event.preventDefault();
+
+    const subjectId = $("#edit-subject-id").val();
+    const noteId = $("#edit-note-id").val();
+    const term = $("#edit-note-term").val().trim();
+    const definition = $("#edit-note-definition").val().trim();
+
+    const subject = subjects.find(item => item.id === subjectId);
+    const note = subject?.notes.find(item => item.id === noteId);
+    if (!subject || !note) return;
+
+    if (!term || !definition) {
+        showAlert("Term and definition cannot be empty.", "warning");
+        return;
+    }
+
+    if (subject.notes.some(item => item.id !== noteId && item.term.toLowerCase() === term.toLowerCase())) {
+        showAlert("This term already exists in the subject.", "warning");
+        return;
+    }
+
+    note.term = term;
+    note.definition = definition;
+
+    saveData();
+    editModalInstance.hide();
+
+    renderNotes();
+    renderSubjects();
+    renderQuizSubjects();
+    $("#quiz-area").empty();
+    $("#quiz-results").empty();
+    currentQuestions = [];
+    updateHome();
+    showAlert("Note updated successfully!");
+});
+
+function deleteNote(subjectId, noteId) {
+    const subject = subjects.find(item => item.id === subjectId);
+    if (!subject) return;
+
+    if (!confirm("Delete this note?")) return;
+
+    subject.notes = subject.notes.filter(note => note.id !== noteId);
+
+    saveData();
+    renderNotes();
+    renderSubjects();
+    renderQuizSubjects();
+    $("#quiz-area").empty();
+    $("#quiz-results").empty();
+    currentQuestions = [];
+    updateHome();
+    showAlert("Note deleted.", "secondary");
+}
+
+// QUIZ SUBJECT SELECTION
+function renderQuizSubjects() {
+    const $select = $("#quiz-subject");
+    const previousValue = $select.val() || "all";
+
+    $select.html('<option value="all">All Subjects</option>');
+
+    subjects.forEach(subject => {
+        $select.append(
+            $("<option>").val(subject.id).text(`${subject.name} (${subject.notes.length})`)
+        );
+    });
+
+    if (previousValue === "all" || subjects.some(s => s.id === previousValue)) {
+        $select.val(previousValue);
+    } else {
+        $select.val("all");
+    }
+}
+
+// GENERATE IDENTIFICATION QUIZ
+function startQuiz() {
+    $("#quiz-area").empty();
+    $("#quiz-results").empty();
+    currentQuestions = [];
+    quizSubmitted = false;
+
+    const chosenSubject = $("#quiz-subject").val();
+    const selectedSubjects = chosenSubject === "all"
+        ? subjects
+        : subjects.filter(subject => subject.id === chosenSubject);
+
+    let notes = [];
+    selectedSubjects.forEach(subject => {
+        subject.notes.forEach(note => {
+            notes.push({
+                ...note,
+                subjectName: subject.name
+            });
+        });
+    });
+
+    if (notes.length === 0) {
+        $("#quiz-area").html(`
+            <div class="card edu-card p-4 text-center">
+                <p class="fw-bold mb-1">No notes available for a quiz.</p>
+                <p class="text-muted mb-3">Create a subject and add notes first.</p>
+                <div>
+                    <button type="button" class="btn btn-edu" onclick="showPage('subjects')">
+                        Go to Subjects
+                    </button>
+                </div>
+            </div>
+        `);
+        return;
+    }
+
+    notes.sort(() => Math.random() - 0.5);
+
+    currentQuestions = notes.map(note => {
+        const otherTerms = notes
+            .filter(item => item.id !== note.id)
+            .map(item => item.term)
+            .sort(() => Math.random() - 0.5);
+
+        const choices = [note.term, ...otherTerms.slice(0, 3)]
+            .sort(() => Math.random() - 0.5);
+
+        return {
+            ...note,
+            choices,
+            answer: "",
+            correctAnswer: note.term
+        };
+    });
+
+    renderQuestions();
+}
+
+function renderQuestions() {
+    const $area = $("#quiz-area");
+
+    const tipBanner = currentQuestions.length < 4
+        ? `<div class="alert alert-info mb-0 mt-2 py-2 small">
+               Tip: Add at least 4 notes to get 4 multiple-choice options per question.
+           </div>`
+        : "";
+
+    $area.html(`
+        <div class="card edu-card p-4 mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="h5 fw-bold mb-0">Answer the Questions</h3>
+                <span class="badge text-bg-primary">${currentQuestions.length} question(s)</span>
+            </div>
+            ${tipBanner}
+        </div>
+    `);
+
+    currentQuestions.forEach((question, index) => {
+        const choicesHTML = question.choices.map(choice => `
+            <label class="choice-label">
+                <input type="radio" name="question-${index}" value="${escapeHTML(choice)}">
+                <span>${escapeHTML(choice)}</span>
+            </label>
+        `).join("");
+
+        const $fieldset = $(`
+            <fieldset class="quiz-fieldset">
+                <legend class="quiz-legend">Question ${index + 1}</legend>
+                <p class="mb-2"><span class="badge text-bg-light border text-dark">${escapeHTML(question.subjectName)}</span></p>
+                <p class="fs-6">${escapeHTML(question.definition)}</p>
+                <p class="fw-bold mb-2">What is being described?</p>
+                ${choicesHTML}
+            </fieldset>
+        `);
+
+        $fieldset.find("input[type='radio']").on("change", function () {
+            question.answer = $(this).val();
+        });
+
+        $area.append($fieldset);
+    });
+
+    const $submitBtn = $('<button type="button" class="btn btn-edu btn-lg">Submit Answers</button>');
+    $submitBtn.on("click", submitQuiz);
+    $area.append($submitBtn);
+}
+
+// CHECK ANSWERS AND SHOW RESULTS
+function submitQuiz() {
+    if (quizSubmitted) return;
+
+    const unanswered = currentQuestions.filter(q => !q.answer).length;
+    if (unanswered > 0) {
+        if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) {
+            return;
+        }
+    }
+
+    quizSubmitted = true;
+    quizzesCompleted++;
+    saveData();
+
+    const score = currentQuestions.filter(q => q.answer === q.correctAnswer).length;
+    const percentage = Math.round((score / currentQuestions.length) * 100);
+
+    const $results = $("#quiz-results").html(`
+        <div class="card edu-card p-4 mt-4 mb-3">
+            <h2 class="section-heading h3">Quiz Results</h2>
+            <h3 class="h4">Your Score: ${score} / ${currentQuestions.length} (${percentage}%)</h3>
+        </div>
+    `);
+
+    currentQuestions.forEach((question, index) => {
+        const isCorrect = question.answer === question.correctAnswer;
+        const $card = $(`
+            <div class="result-card ${isCorrect ? "correct" : "incorrect"}">
+                <h4 class="h6 fw-bold">Question ${index + 1}</h4>
+                <p class="mb-2">${escapeHTML(question.definition)}</p>
+                <p class="mb-1"><strong>Your Answer:</strong> ${escapeHTML(question.answer || "No answer selected")}</p>
+                <p class="mb-1"><strong>Correct Answer:</strong> ${escapeHTML(question.correctAnswer)}</p>
+                <p class="mb-0 fw-bold ${isCorrect ? "text-success" : "text-danger"}">
+                    ${isCorrect ? "Correct!" : "Incorrect"}
+                </p>
+            </div>
+        `);
+        $results.append($card);
+    });
+
+    const $actions = $('<div class="d-flex flex-wrap gap-2 mt-3"></div>');
+    const $retryBtn = $('<button type="button" class="btn btn-edu">Try Again</button>').on("click", startQuiz);
+    const $reviewBtn = $('<button type="button" class="btn btn-edu-soft">Review My Notes</button>').on("click", () => showPage("subjects"));
+
+    $actions.append($retryBtn, $reviewBtn);
+    $results.append($actions);
+
+    updateHome();
+
+    $("html, body").animate({
+        scrollTop: $results.offset().top - 80
+    }, 400);
+}
+
+// HOME STATISTICS
+function updateHome() {
+    $("#home-subjects").text(subjects.length);
+
+    const totalNotes = subjects.reduce((total, subject) => total + subject.notes.length, 0);
+    $("#home-notes").text(totalNotes);
+    $("#home-quizzes").text(quizzesCompleted);
+}
+
+// jQuery Event Listeners & Initialization
+$(document).ready(function () {
+    editModalInstance = new bootstrap.Modal(document.getElementById("editNoteModal"));
+
+    // Navigation buttons
+    $("nav .nav-pill-btn").on("click", function () {
+        showPage($(this).data("page"));
+    });
+
+    // Show/Hide New Subject Form
+    $("#toggle-subject-form-btn").on("click", function () {
+        const $form = $("#subject-form");
+        $form.slideToggle(200, () => {
+            $(this).text($form.is(":visible") ? "Hide Form" : "Show Form");
+        });
+    });
+
+    // Live Search Filter for Subjects
+    $("#subject-search").on("input", function () {
+        const query = $(this).val().toLowerCase().trim();
+        $("#subject-list .subject-item").each(function () {
+            const text = $(this).text().toLowerCase();
+            $(this).toggle(text.includes(query));
+        });
+    });
+
+    // Live Search Filter for Notes
+    $("#note-search").on("input", function () {
+        const query = $(this).val().toLowerCase().trim();
+        $("#note-list .note-item").each(function () {
+            const text = $(this).text().toLowerCase();
+            $(this).toggle(text.includes(query));
+        });
+    });
+
+    loadData();
+    renderSubjects();
+    renderQuizSubjects();
+    updateHome();
+});
+</script>
+
+</body>
+</html>

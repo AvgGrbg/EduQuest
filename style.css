@@ -1,0 +1,230 @@
+:root {
+    --primary-blue: #3157c8;
+    --primary-blue-dark: #2444a5;
+    --light-bg: #f4f7fc;
+    --dark-slate: #26334a;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-slate);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.hero-header {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 28px 0;
+}
+
+.hero-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.hero-header p {
+    margin: 4px 0 0;
+    opacity: 0.92;
+}
+
+/* Navigation */
+.navbar-custom {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-pill-btn {
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    background-color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.nav-pill-btn:hover {
+    background-color: #e5ebff;
+    color: var(--primary-blue);
+}
+
+.nav-pill-btn.active {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+.nav-pill-btn.active:hover {
+    background-color: var(--primary-blue-dark);
+    color: #ffffff;
+}
+
+/* Main Layout */
+main {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.section-heading {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* Cards & Panels */
+.edu-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e5ef;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(38, 51, 74, 0.04);
+}
+
+.subject-card {
+    border-left: 5px solid var(--primary-blue);
+}
+
+.subject-card h4 {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.note-card {
+    background-color: #f8faff;
+    border: 1px solid #dfe6f5;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.note-card h5 {
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.note-card p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
+.btn-edu {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-edu:hover {
+    background-color: var(--primary-blue-dark);
+    border-color: var(--primary-blue-dark);
+    color: #ffffff;
+}
+
+.btn-edu-soft {
+    background-color: #e8edfa;
+    border-color: #e8edfa;
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.btn-edu-soft:hover {
+    background-color: #d6e0fa;
+    border-color: #d6e0fa;
+    color: var(--primary-blue-dark);
+}
+
+/* Quiz Choices */
+.quiz-fieldset {
+    background-color: #ffffff;
+    border: 1px solid #e0e5ef;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.quiz-legend {
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.choice-label {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    margin: 8px 0;
+    background-color: #f7f8fc;
+    border: 1px solid #dce2ee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.choice-label:hover {
+    background-color: #eaf0ff;
+}
+
+.choice-label input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* Quiz Results */
+.result-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e5ef;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.result-card.correct {
+    border-left: 5px solid #24965c;
+    background-color: #f2fff7;
+}
+
+.result-card.incorrect {
+    border-left: 5px solid #d64c4c;
+    background-color: #fff5f5;
+}
+
+/* Stat Cards */
+.stat-box {
+    background-color: #f8faff;
+    border: 1px solid #dfe6f5;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-slate);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 12px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 4px 0;
+    font-size: 14px;
+}
